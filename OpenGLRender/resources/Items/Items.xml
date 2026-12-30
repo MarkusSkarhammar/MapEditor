@@ -343,6 +343,7 @@
       <attribute key="animationOn" value="1" />
       <attribute key="animationDelay" value="750" />
       <attribute key="animationID" value="1030" />
+      <light red="1.0" green="0.55" blue="0.2" radius="5.0" intensity="1.25" height="2.0" verticalReach="1" enabled="true" />
     </Item>
   <Item id="1029" article="a" name="fire" type="" category="Random" objectID="1">
     <attribute key="description" value="A raging fire." />

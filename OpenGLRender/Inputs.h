@@ -2,8 +2,6 @@
 #define HANDLER_HEADER_H
 
 #include "Global.h"
-#include "ElementCreator.h"
-#include "Vertices.h"
 // Include GLFW
 #include <glfw3.h>
 

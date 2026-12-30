@@ -1,11 +1,10 @@
 #include "Inputs.h"
 #include <thread>
-#include "Serializer.h"
-#include "Palette.h"
+//#include "Palette.h"
 #pragma warning(disable: 4244)
 
 
-
+/*
 void mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 {
 
@@ -146,8 +145,9 @@ void mouse_scroll_callback(GLFWwindow* window, double xOffset, double yOffset) {
 		if (panel->getShow() && panel)
 			panel->checkScroll(xPos, yPos, yOffset);
 	}
-}
+}*/
 
+/*
 void keyboard_button_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
 	if (key == GLFW_KEY_LEFT_CONTROL) {
 		if (action == GLFW_PRESS)
@@ -243,6 +243,7 @@ void keyboard_button_callback(GLFWwindow* window, int key, int scancode, int act
 	/*
 	* Loading map hotkey
 	*/
+/*
 	if (key == GLFW_KEY_L && action == GLFW_PRESS) {
 		if (lControl && !changeWorldLock) {
 			changeWorldLock = true;
@@ -315,7 +316,7 @@ void keyboard_button_callback(GLFWwindow* window, int key, int scancode, int act
 				}
 				printf("floor: %i\n", floor);
 			}*/
-		}
+		/*}
 
 	}
 
@@ -403,13 +404,14 @@ void keyboard_button_callback(GLFWwindow* window, int key, int scancode, int act
 				panel->checkKeyStroke(key, action, mods);
 		}
 
-}
+}*/
 
+/*
 void handelHover() {
 
 	if ((xPos >= 0.0 && xPos <= screenWidth - 276) && (yPos >= 0.0 && yPos <= screenHeight - 30)) {
 		isWithinTileArea = 1;
-		x = /*(xCoord / imgScale)*/ ((xCameraPos - 1.0f) / (imgScale / (screenWidth / 2))) + (xPos / imgScale);
+		x = /*(xCoord / imgScale)*/ /*((xCameraPos - 1.0f) / (imgScale / (screenWidth / 2))) + (xPos / imgScale);
 		y = -((yCameraPos + 1.f) / (imgScale / (screenHeight / 2))) + (yPos / imgScale);
 		if (!updateWorld) {
 
@@ -468,4 +470,4 @@ void handelHover() {
 		if (panel->getShow())
 			panel->checkHover(xPos, yPos);
 	}
-}
+}*/

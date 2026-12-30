@@ -10,6 +10,7 @@
 	uniform int outline;
 	uniform int GUI;
 	uniform float ambientStrength;
+	uniform vec4 occluderId;
 	precision mediump float;
 
 	layout (std140) uniform textStuff
@@ -17,8 +18,7 @@
 		vec2 textOffset;
 	};
 
-
-    void main()
+	void main()
     {
         vec4 texel = texture2DArray(textureArray, vec3(uv.x + textOffset.x, uv.y + textOffset.y, layer));
 		vec4 fragRGBA = texel.rgba;
@@ -35,7 +35,11 @@
 				if(texel.a == 0.0f)
 					discard;
 				outColor = texel;
-			}else if(outline == 5){ // Selected
+			}else if(outline == 6){ // Light occluder id
+			if(texel.a < 0.9f)
+				discard;
+			outColor = occluderId;
+		}else if(outline == 5){ // Selected
 				outColor = vec4(0.741f, 0.698f, 0.039f, 1.f);
 				//outColor = vec4(255.f, 0.f, 0.f, 1.f);
 			}

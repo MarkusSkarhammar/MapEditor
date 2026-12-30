@@ -1,5 +1,41 @@
-#include "Palette.h"
-#include "Global.h"
+import Palette;
+import GlobalEngine;
+import <vector>;
+import <algorithm>;
+
+namespace 
+{
+	int getFirstPossiblePositionForDoubleSize(std::vector<PaletteItem> items)
+	{
+		return 0;
+	}
+	int getFirtsPossiblePosition(std::vector<PaletteItem> items)
+	{
+		if (items.size() == 0) 
+		{
+			return 0;
+		}
+		int x = 0;
+		int y = 0;
+		for (auto e : items) 
+		{
+			if (e.getY() > y) 
+			{
+				y = e.getY();
+				x = e.getX();
+			}
+			else if (e.getY() == y && e.getX() > x) 
+			{
+				x = e.getX();
+			}
+			if (++x == 4) {
+				x = 0;
+				y++;
+			}
+		}
+		return y * 4 + x;
+	}
+}
 
 void Palette::addItem(int id, bool doubleSize)
 {
@@ -74,7 +110,7 @@ void Palette::removeItemAtLocation(int x, int y)
 	int pos = 0;
 	for (auto& e : items) {
 		if (e.getX() == x && e.getY() == y) {
-			items.erase(items.begin()+pos);
+			items.erase(items.begin() + pos);
 			if (y == maxY)
 				findMaxY();
 			break;
@@ -181,7 +217,7 @@ void Palette::changePositionAtUnlessSame(int xTo, int yTo, int xSorce, int ySorc
 
 void Palette::change_ID_And_Size_At(int id, bool size, int x, int y)
 {
-	for (auto& e: items) {
+	for (auto& e : items) {
 		if (e.getX() == x && e.getY() == y) {
 			e.setID(id);
 			e.setDoubleSize(size);
@@ -193,50 +229,75 @@ void Palette::change_ID_And_Size_At(int id, bool size, int x, int y)
 
 void Palette::fillPalettes(std::vector<Palette>& palettes)
 {
+	Palette p("All");
+	std::vector<int> normalSizeItems;
+	std::vector<int> doubleSizeItems;
+	for (auto& itemKV : GlobalEngine::ItemAtlas.GetEveryItem())
 	{
-
-		Palette p("All");
-		int pos = 0, doubleSizeIncrement = 0;
-		bool change = false, currentItemSizeCheck;
-		for (auto& i : itemAtlas.getEveryItem()) {
-			if (i.first->getID() != -1 && !i.first->getAnimationOnly()) {
-				currentItemSizeCheck = itemAtlas.checkIfDouleSize(i.first->getID());
-				if (change != currentItemSizeCheck) {
-					change = currentItemSizeCheck;
-					if (pos % 4 > 0)
-						pos += (4 - pos % 4);
-				}
-				p.addItem(i.first->getID(), currentItemSizeCheck, pos % 4, pos / 4);
-				if (currentItemSizeCheck) {
-					pos += 2;
-					doubleSizeIncrement++;
-					if (doubleSizeIncrement == 2) {
-						doubleSizeIncrement = 0;
-						pos += 4;
-					}
-				}
-				else pos++;
-			}
-		}
-		palettes.push_back(p);
-
-		pugi::xml_document doc;
-		pugi::xml_parse_result result = doc.load_file("./resources/Palettes/Palettes.xml");
-
-		std::string typeS;
-		for (pugi::xml_node palette = doc.child("Palettes").child("Palette"); palette; palette = palette.next_sibling("Palette"))
+		auto* const item = itemKV.second.first.get();
+		if (item == nullptr || item->GetID() == -1 || item->GetAnimationOnly())
 		{
-			typeS = palette.attribute("id").as_string();
-			Palette pal(typeS);
-			for (pugi::xml_node attribute = palette.child("attribute"); attribute; attribute = attribute.next_sibling("attribute"))
-			{
-				std::pair<int, bool> info(attribute.attribute("id").as_int(), attribute.attribute("doubleSize").as_bool());
-				std::pair<int, int> pos(attribute.attribute("x").as_int(), attribute.attribute("y").as_int());
-				pal.addItem(info.first, info.second, pos.first, pos.second);
-			}
-			palettes.push_back(pal);
+			continue;
 		}
+		auto* const object = GlobalEngine::ItemAtlas.GetItemObject(item->GetID());
+		if (object == nullptr || object->GetVertices() == nullptr)
+		{
+			continue;
+		}
+		auto* vertices = object->GetVertices();
+		const bool doubleSize = item->IsDoubleSize() || vertices->GetWidth() > 64 || vertices->GetHeight() > 64;
+		(doubleSize ? doubleSizeItems : normalSizeItems).push_back(item->GetID());
+	}
+	std::sort(normalSizeItems.begin(), normalSizeItems.end());
+	std::sort(doubleSizeItems.begin(), doubleSizeItems.end());
 
+	int x = 0;
+	int y = 0;
+	for (const auto id : normalSizeItems)
+	{
+		p.addItem(id, false, x, y);
+		if (++x == 4)
+		{
+			x = 0;
+			++y;
+		}
+	}
+	if (x != 0)
+	{
+		x = 0;
+		++y;
+	}
+	if (y % 2 != 0)
+	{
+		++y;
+	}
+	for (const auto id : doubleSizeItems)
+	{
+		p.addItem(id, true, x, y);
+		x += 2;
+		if (x == 4)
+		{
+			x = 0;
+			y += 2;
+		}
+	}
+	palettes.push_back(p);
+
+	pugi::xml_document doc;
+	pugi::xml_parse_result result = doc.load_file("./resources/Palettes/Palettes.xml");
+
+	std::string typeS;
+	for (pugi::xml_node palette = doc.child("Palettes").child("Palette"); palette; palette = palette.next_sibling("Palette"))
+	{
+		typeS = palette.attribute("id").as_string();
+		Palette pal(typeS);
+		for (pugi::xml_node attribute = palette.child("attribute"); attribute; attribute = attribute.next_sibling("attribute"))
+		{
+			std::pair<int, bool> info(attribute.attribute("id").as_int(), attribute.attribute("doubleSize").as_bool());
+			std::pair<int, int> pos(attribute.attribute("x").as_int(), attribute.attribute("y").as_int());
+			pal.addItem(info.first, info.second, pos.first, pos.second);
+		}
+		palettes.push_back(pal);
 	}
 }
 
@@ -258,8 +319,9 @@ void Palette::findMaxY()
 {
 	maxY = 0;
 	for (auto& i : items) {
-		if (i.getY() > maxY)
-			maxY = i.getY();
+		auto itemMaxY = i.getY() + static_cast<int>(i.isDoubleSize());
+		if (itemMaxY > maxY)
+			maxY = itemMaxY;
 	}
 }
 
@@ -281,7 +343,7 @@ int Palette::check_If_Double_Size_Is_Blocked_At_Location(int xDst, int yDst, int
 	if (!b && xDst > 0 && !(xDst - 1 == xSrc && yDst == ySrc)) {
 		b = is_Double_Size(xDst - 1, yDst);
 	}
-	if (!b && y > 0 && !(xDst == xSrc && yDst - 1 == ySrc)) {
+	if (!b /* && y > 0*/ && !(xDst == xSrc && yDst - 1 == ySrc)) {
 		b = is_Double_Size(xDst, yDst - 1);
 	}
 	if (!b && xDst < 3 && !(xDst + 1 == xSrc && yDst == ySrc)) {
@@ -462,6 +524,7 @@ PaletteItem& PaletteItem::operator=(PaletteItem other)
 bool PaletteItem::operator==(const PaletteItem& other)
 {
 	return ((id == other.id) && (this->doubleSize == other.doubleSize) && (this->x == other.x) && (this->y == other.y));
+	return ((id == other.id) && (this->doubleSize == other.doubleSize) && (this->x == other.x) && (this->y == other.y));
 }
 
 bool PaletteItem::operator!=(const PaletteItem& other)
@@ -472,33 +535,5 @@ bool PaletteItem::operator!=(const PaletteItem& other)
 int PaletteItem::operator>(const PaletteItem& other)
 {
 	int posThis = (this->y * 4 + this->x), posOther = (other.y * 4 + other.x);
-	return posThis-posOther;
-}
-
-int getFirstPossiblePositionForDoubleSize(std::vector<PaletteItem> items)
-{
-	return 0;
-}
-
-int getFirtsPossiblePosition(std::vector<PaletteItem> items)
-{
-	if (items.size() > 0) {
-		int x = 0; y = 0;
-		for (auto e : items) {
-			if (e.getY() > y) {
-				y = e.getY();
-				x = e.getX();
-			}
-			else if (e.getY() == y && e.getX() > x) {
-				x = e.getX();
-			}
-			if (++x == 4) {
-				x = 0;
-				y++;
-			}
-		}
-		return y * 4 + x;
-	}
-	else
-		return 0;
+	return posThis - posOther;
 }

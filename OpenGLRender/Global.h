@@ -1,22 +1,9 @@
 #ifndef GLOBAL_VARIABLES_H
 #define GLOBAL_VARIABLES_H
 
-struct game_state;
-
-#include "ItemAtlas.h"
-#include "Tile.h"
-#include "Serializer.h"
-#include "Vertices.h"
-#include "DrawObject.h"
-#include "Palette.h"
+//#include "Palette.h"
 #include <set>
-#include "Camera.h"
-#include "World.h"
 #include <atomic> 
-#include "GUI.h"
-#include "RendToText.h"
-#include "ObjectLibrary.h"
-#include "Render.h"
 
 // Include GLM
 #include <glm/ext.hpp>
@@ -26,54 +13,14 @@ using namespace glm;
 #include <map>
 
 //#include <utility>
+/*
 
 //STATIC VALUES
 static int MOUSE_RIGHT_CLICK = 1, MOUSE_LEFT_CLICK = 0;
 static int MOUSE_RELEASE = 0, MOUSE_PRESS = 1;
 
-// MVP
-extern glm::mat4 Projection;
-extern glm::mat4 Model;
-extern glm::mat4 View;
-
-extern GLuint projection;
-extern GLuint model;
-extern GLuint view;
-
-extern GLuint projection2;
-extern GLuint model2;
-extern GLuint view2;
-
-//UBO
-extern GLuint UBOCamera;
-extern GLuint UBOTextureStuff;
-
-// Shader programs
-extern GLuint program;
-extern GLuint program2;
-extern GLuint outlineShader;
-
-// Texture array
-extern GLuint gTileArrayTexture;
-
-// Texture array layer
-extern GLuint gLayer;
-
-//Instancing uniform
-extern GLuint instancing;
-
 //Instancing class
 extern Instancing instanceDraw;
-
-//Outline uniforms
-extern GLuint outlineUniform;
-
-//GUI uniform
-extern GLuint GUI;
-
-//Lightning shader stuff
-extern GLuint ambientStrength;
-extern float ambientStrengthValue;
 
 //Game time stuff
 extern __int64 time_stamp_world_time;
@@ -107,7 +54,7 @@ extern tile* outLinedTile;
 extern Item* outlinedItem;
 extern bool outlineItemBool;
 extern bool outlineTileBool;
-
+/*
 struct game_state {
 	// this contains the state of your game, such as positions and velocities
 	double xCameraPos = 0.0f;
@@ -115,12 +62,10 @@ struct game_state {
 	double velocity = 0.0f;
 	double xGoal = 1.0f;
 	double yGoal = -1.0f;
-};
-
-extern game_state current_state;
-extern game_state previous_state;
+};*/
 
 // close game
+/*
 extern bool quit_game;
 
 struct SPosition
@@ -131,9 +76,6 @@ struct SPosition
 
 //Store Text To Rend objects
 extern RendToTextObjLibrary rendToTextLibrary;
-
-// Offsets for instancing
-extern unsigned int instanceVBO;
 
 // Store temp objects
 extern std::vector<DrawObjects> tiles;
@@ -274,8 +216,8 @@ extern bool isWithinTileArea;
 		int getX() const { return x; };
 		int getY() const { return y; };
 		int getZ() const { return z; };
-		int setX(int value) { x = value; };
-		int setY(int value) { y = value; };
+		int setX(int value) { return x = value; };
+		int setY(int value) { return y = value; };
 		int getSection() const { return section; };
 		int getHash() const { return (x+(y*40)+z); };
 
@@ -501,8 +443,6 @@ extern size_t size;
 extern double zoomWorld;
 extern bool haveZoomed;
 
-extern float FOV;
-
 extern float imgScale;
 
 extern double xCameraPos;
@@ -562,7 +502,7 @@ static T*& findByName(std::vector<T*>& list, std::string name) {
 }
 
 template <class T>
-static T& findByName(std::vector<T>& list, std::string name) {
+static T& FindByName(std::vector<T>& list, std::string name) {
 	typename std::vector<T*>::iterator it = std::find_if(list.begin(), list.end(), [name](T verteces) {
 		return (verteces.getName() == name);
 		});
@@ -655,7 +595,7 @@ static int Get_Text_Size_At_Pos(std::string text, int targetPos, std::string tex
 	int character = 0;
 	int size = 0;
 	int pos = 0;
-	if (text.size() > 0 && targetPos <= text.size())
+	if (text.size() > size_t(0) && static_cast<size_t>(targetPos) <= text.size())
 		for (int pos = 0; pos <= targetPos; pos++) {
 			character = text[pos];
 			auto& letterInformation = letterLibrary.getLetterInformation(std::string(1, character) + textType);
@@ -699,5 +639,5 @@ static ObjectLibrary* Get_Object_Library(int VAO, int VBO) {
 		return rendToTextLibrary.get_Specific_Library(VAO, VBO);
 	}
 };
-
+*/
 #endif // !GLOBAL_VARIABLES_H

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -22,32 +22,32 @@
     <VCProjectVersion>15.0</VCProjectVersion>
     <ProjectGuid>{EE30012B-42FA-4E2E-95C6-3BB458C4CC8F}</ProjectGuid>
     <RootNamespace>OpenGLRender</RootNamespace>
-    <WindowsTargetPlatformVersion>10.0.17763.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
@@ -72,6 +72,11 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <IncludePath>C:\Users\markus\source\repos\OpenGLRender\external\FreeImage\x32;C:\Users\markus\source\repos\OpenGLRender\External\glfw-3.2.1.bin.WIN32\include;$(IncludePath)</IncludePath>
     <LibraryPath>C:\Users\markus\source\repos\OpenGLRender\External\glfw-3.2.1.bin.WIN32\lib-vc2015;$(LibraryPath)</LibraryPath>
+    <GenerateManifest>true</GenerateManifest>
+    <OutDir>C:\output\exe\$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>C:\output\exe\$(Configuration)\</OutDir>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -79,17 +84,24 @@
       <Optimization>Disabled</Optimization>
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)\external\FreeImage\x32;$(SolutionDir)\external\common;$(SolutionDir)\external\glm-0.9.9-a2;$(SolutionDir)\external\glfw-3.2.1\include\GLFW;$(SolutionDir)\external\glew-2.1.0\bin\Release\Win32;$(SolutionDir)\external\glew-2.1.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)external\FreeImage\x32;$(ProjectDir)external\common;$(ProjectDir)external\glm-0.9.9-a2;$(ProjectDir)external\glfw-3.2.1\include\GLFW;$(ProjectDir)external\glew-2.1.0\lib\Release\Win32;C:\Users\linki\source\repos\AemovenEngine;$(ProjectDir)external\glew-2.1.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <LanguageStandard>stdcpplatest</LanguageStandard>
+      <EnableModules>true</EnableModules>
+      <AdditionalModuleDependencies>module=C:\output\obj\AemovenEngine\$(Configuration)\AemovenEngine.ixx.ifc;%(AdditionalModuleDependencies)</AdditionalModuleDependencies>
+      <UndefinePreprocessorDefinitions>X86;AMD64;%(UndefinePreprocessorDefinitions)</UndefinePreprocessorDefinitions>
     </ClCompile>
     <Link>
-      <AdditionalLibraryDirectories>$(SolutionDir)\external\pugixml;$(SolutionDir)\external\glfw-3.2.1.bin.WIN32\lib-vc2015;$(SolutionDir)\external\FreeImage\x32;$(SolutionDir)\external\glew-2.1.0\lib\Release\Win32;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>glew32.lib;opengl32.lib;glfw3.lib;FreeImagePlus.lib;Pugixml-1.8.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)external\pugixml;$(ProjectDir)external\glfw-3.2.1.bin.WIN32\lib-vc2015;$(ProjectDir)external\FreeImage\x32;$(ProjectDir)external\glew-2.1.0\lib\Release\Win32;C:\output\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>glew32.lib;opengl32.lib;glfw3.lib;FreeImagePlus.lib;Pugixml-1.8.lib;AemovenEngine.lib;Engine.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>/msvcrtd.lib;/NODEFAULTLIB:lib;/NODEFAULTLIB:LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <AdditionalOptions>/verbose:lib %(AdditionalOptions)</AdditionalOptions>
     </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -101,7 +113,7 @@
     </ClCompile>
     <Link>
       <AdditionalDependencies>glew32.lib;opengl32.lib;glfw3.lib;FreeImagePlus.lib;Pugixml-1.8.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\Users\markus\source\repos\OpenGLRender\external\pugixml;C:\Users\markus\source\repos\OpenGLRender\external\glfw-3.2.1.bin.WIN32\lib-vc2015;C:\Users\markus\source\repos\OpenGLRender\external\FreeImage\x32;C:\Users\markus\source\repos\OpenGLRender\external\glew-2.1.0\lib\Release\Win32;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Users\linki\source\MapEditor\OpenGLRender\external\pugixml;C:\Users\linki\source\MapEditor\OpenGLRender\external\glfw-3.2.1.bin.WIN32\lib-vc2015;C:\Users\linki\source\MapEditor\OpenGLRender\external\FreeImage\x32;C:\Users\linki\source\MapEditor\OpenGLRender\external\glew-2.1.0\lib\Release\Win32;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -112,18 +124,25 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>.\external\FreeImage\x32;.\external\common;.\external\glm-0.9.9-a2;.\external\glfw-3.2.1\include\GLFW;.\external\glew-2.1.0\bin\Release\Win32;.\external\glew-2.1.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)external\FreeImage\x32;$(ProjectDir)external\common;$(ProjectDir)external\glm-0.9.9-a2;$(ProjectDir)external\glfw-3.2.1\include\GLFW;$(ProjectDir)external\glew-2.1.0\lib\Release\Win32;C:\Users\linki\source\repos\AemovenEngine;$(ProjectDir)external\glew-2.1.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
-      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <EnableModules>true</EnableModules>
+      <AdditionalModuleDependencies>module=C:\output\obj\AemovenEngine\$(Configuration)\AemovenEngine.ixx.ifc;%(AdditionalModuleDependencies)</AdditionalModuleDependencies>
+      <UndefinePreprocessorDefinitions>X86;AMD64;%(UndefinePreprocessorDefinitions)</UndefinePreprocessorDefinitions>
     </ClCompile>
     <Link>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
-      <AdditionalLibraryDirectories>.\external\glfw-3.2.1.bin.WIN32\lib-vc2015;.\external\glew-2.1.0\lib\Release\Win32;.\external\FreeImage\x32;.\external\pugixml;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>glew32.lib;opengl32.lib;glfw3.lib;FreeImagePlus.lib;Pugixml-1.8.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)external\pugixml\Release;$(ProjectDir)external\pugixml;$(ProjectDir)external\glfw-3.2.1.bin.WIN32\lib-vc2015;$(ProjectDir)external\FreeImage\x32;$(ProjectDir)external\glew-2.1.0\lib\Release\Win32;C:\output\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>glew32.lib;opengl32.lib;glfw3.lib;FreeImagePlus.lib;Pugixml-1.8.lib;AemovenEngine.lib;Engine.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>/msvcrtd.lib;/NODEFAULTLIB:lib;/NODEFAULTLIB:LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
     </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -140,49 +159,31 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Camera.cpp" />
     <ClCompile Include="ElementCreator.cpp" />
-    <ClCompile Include="ElementCreator.h" />
+    <ClCompile Include="ElementCreator.ixx" />
     <ClCompile Include="ElementCreatorFunctions.cpp" />
-    <ClCompile Include="GUI.cpp" />
+    <ClCompile Include="GameEngine.cpp" />
+    <ClCompile Include="GlobalEditor.ixx" />
     <ClCompile Include="Inputs.cpp" />
-    <ClCompile Include="Item.cpp" />
-    <ClCompile Include="ItemAtlas.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="DrawObject.cpp" />
-    <ClCompile Include="ObjectLibrary.cpp" />
     <ClCompile Include="Palette.cpp" />
-    <ClCompile Include="RendToText.cpp" />
-    <ClCompile Include="Serialize.cpp" />
-    <ClCompile Include="shader.cpp" />
     <ClCompile Include="Global.cpp" />
-    <ClCompile Include="Render.cpp" />
-    <ClCompile Include="Tile.cpp" />
-    <ClCompile Include="Vertices.cpp" />
-    <ClCompile Include="World.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Camera.h" />
-    <ClInclude Include="floor.h" />
+    <ClCompile Include="GameEngine.ixx">
+      <FileType>Document</FileType>
+    </ClCompile>
     <ClInclude Include="Global.h" />
-    <ClInclude Include="GUI.h" />
     <ClInclude Include="ElementCreatorFunctions.h" />
-    <ClInclude Include="Render.h" />
-    <ClInclude Include="ObjectLibrary.h" />
     <ClInclude Include="Inputs.h" />
-    <ClInclude Include="Item.h" />
-    <ClInclude Include="ItemAtlas.h" />
-    <ClInclude Include="ItemInfo.h" />
-    <ClInclude Include="DrawObject.h" />
-    <ClInclude Include="Palette.h" />
-    <ClInclude Include="RendToText.h" />
+    <ClCompile Include="Palette.ixx">
+      <FileType>Document</FileType>
+    </ClCompile>
+    <ClInclude Include="resource.h" />
     <ClInclude Include="Serializer.h" />
-    <ClInclude Include="shader.hpp" />
-    <ClInclude Include="Tile.h" />
-    <ClInclude Include="Vertices.h" />
-    <ClInclude Include="World.h" />
   </ItemGroup>
   <ItemGroup>
+
     <None Include="resources\Shaders\ColorFragmentShader.fragmentshader" />
     <None Include="resources\Shaders\outlineFragmentShader.fragmentshader" />
     <None Include="resources\Shaders\outlineVertexShader.vertexshader" />
@@ -190,7 +191,31 @@
     <None Include="resources\Shaders\RendToTextVertexShader.vertexshader" />
     <None Include="resources\Shaders\TransformVertexShader.vertexshader" />
   </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="OpenGLRender.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\repos\AemovenEngine\AemovenEngine.vcxproj">
+      <Project>{1f810676-c963-4e21-b122-e37a8e7fa349}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\repos\Engine\Engine\Engine.vcxproj">
+      <Project>{ef4bafd0-1079-41da-bd3f-7bc293cf7f48}</Project>
+      <CopyLocalSatelliteAssemblies>true</CopyLocalSatelliteAssemblies>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <Target Name="DeployRuntimeResources" AfterTargets="Build">
+    <ItemGroup>
+      <EditorResource Include="$(ProjectDir)resources\**\*" />
+      <AemovenEngineResource Include="$(ProjectDir)..\..\repos\AemovenEngine\resources\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(EditorResource)"
+          DestinationFiles="@(EditorResource->'$(OutDir)resources\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(AemovenEngineResource)"
+          DestinationFiles="@(AemovenEngineResource->'$(OutDir)resources\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
 </Project>

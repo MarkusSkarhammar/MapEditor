@@ -1,0 +1,10 @@
+<Project>
+  <Target Name="DeployEditorResources" AfterTargets="Build">
+	<ItemGroup>
+	  <EditorResource Include="$(MSBuildThisFileDirectory)resources\**\*" />
+	</ItemGroup>
+	<Copy SourceFiles="@(EditorResource)"
+		  DestinationFiles="@(EditorResource->'$(OutDir)resources\%(RecursiveDir)%(Filename)%(Extension)')"
+		  SkipUnchangedFiles="true" />
+  </Target>
+</Project>

@@ -47,8 +47,8 @@ private:
 class Floor {
 public:
 
-	Floor(int floor, int width, int height) : floor(floor) { 
-		
+	Floor(int floor, int width, int height) : floor(floor) {
+
 	};
 
 	Floor(Floor* other) {
@@ -138,17 +138,19 @@ public:
 
 	Section* clearSection(int section) {
 		auto sectionPtr = get_Section(section);
-		if (sectionPtr) {
-			auto& sectionRef = sectionPtr->get_Tiles();
-			for (auto& t : sectionRef) {
-				delete t;
-			}
-			sectionRef.clear();
-			sectionRef.shrink_to_fit();
-			return sectionPtr;
+		if (!sectionPtr)
+		{
+			return nullptr;
 		}
-		else
-			nullptr;
+
+		auto& sectionRef = sectionPtr->get_Tiles();
+		for (auto& t : sectionRef) 
+		{
+			delete t;
+		}
+		sectionRef.clear();
+		sectionRef.shrink_to_fit();
+		return sectionPtr;
 	}
 
 	void clear() {
